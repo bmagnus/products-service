@@ -1,0 +1,1 @@
+docker run -e POSTGRES_DB=products -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5433:5432 -d postgres:17
