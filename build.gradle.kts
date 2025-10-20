@@ -31,6 +31,9 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("io.mockk:mockk:1.14.6")
+    testImplementation("io.kotest:kotest-assertions-core:5.9.1")
+    testImplementation("com.ninja-squad:springmockk:4.0.2")
 }
 
 kotlin {
