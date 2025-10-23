@@ -4,7 +4,7 @@ This is a simple service to view and manage a list of products.
 ## How To
 
 ### Build the service
-Make sure you have Java 21.
+Make sure you have Java 21 and that your JAVA_HOME env variable is set.
 
 Run the database:
 ```bash
