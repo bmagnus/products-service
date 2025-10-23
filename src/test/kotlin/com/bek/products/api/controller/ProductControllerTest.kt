@@ -28,9 +28,11 @@ class ProductControllerTest {
     @MockkBean
     lateinit var productService: ProductService
 
+    val createdAt = LocalDateTime.of(2025, 1, 1, 12, 1,1)
+
     @Test
     fun shouldReturn200WithProductList() {
-        val testProduct = Product(id = UUID.randomUUID(), name = "test", LocalDateTime.now())
+        val testProduct = Product(id = UUID.randomUUID(), name = "test", createdAt)
         every { productService.getProducts() } returns listOf(testProduct)
 
         mvc.get("/api/products") {
@@ -41,13 +43,13 @@ class ProductControllerTest {
             jsonPath("$.products.length()", equalTo(1))
             jsonPath("$.products[0].id", equalTo(testProduct.id.toString()))
             jsonPath("$.products[0].name", equalTo("test"))
-            jsonPath("$.products[0].createdAt", equalTo(testProduct.createdAt.toString()))
+            jsonPath("$.products[0].createdAt", equalTo(createdAt.toString()))
         }
     }
 
     @Test
     fun shouldReturn201WithCreatedProduct() {
-        val testProduct = Product(id = UUID.randomUUID(), name = "test", LocalDateTime.now())
+        val testProduct = Product(id = UUID.randomUUID(), name = "test", createdAt = createdAt)
         every { productService.createProduct("test") } returns testProduct
 
         val body = mapOf("name" to "test")
@@ -60,7 +62,7 @@ class ProductControllerTest {
             content { contentTypeCompatibleWith(MediaType.APPLICATION_JSON) }
             jsonPath("$.id", equalTo(testProduct.id.toString()))
             jsonPath("$.name", equalTo("test"))
-            jsonPath("$.createdAt", equalTo(testProduct.createdAt.toString()))
+            jsonPath("$.createdAt", equalTo(createdAt.toString()))
         }
     }
 
